@@ -6,7 +6,7 @@ import { useAppSelector } from "../app/hooks";
 import CaseManagement from "../pages/caseManagement";
 import Security from "../pages/Security";
 import AIRuleArchitect from "../pages/AIRuleArchitect";
-import MyConnections from "../pages/MyConnections";
+import MyConnections from "../pages/myConnections";
 import Schedules from "../pages/Schedules";
 
 const ProtectedRoute = ({ children }) => {
