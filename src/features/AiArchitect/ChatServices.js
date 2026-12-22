@@ -134,12 +134,6 @@ export async function sendMessage({ message, sessionId, ruleContext }) {
 
 const data = res.data;
 
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
-    }
-
-    data = await res.json();
-
     if (data.status !== "success") {
       throw new Error(data.message || "Backend error");
     }
