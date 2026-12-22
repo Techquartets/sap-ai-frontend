@@ -138,7 +138,7 @@ const data = res.data;
       throw new Error(`HTTP ${res.status}`);
     }
 
-    const data = await res.json();
+    data = await res.json();
 
     if (data.status !== "success") {
       throw new Error(data.message || "Backend error");
