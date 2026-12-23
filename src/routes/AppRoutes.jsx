@@ -14,13 +14,6 @@ const ProtectedRoute = ({ children }) => {
   return user ? children : <Navigate to="/login" />;
 };
 
-const RoleRoute = ({ children, roles }) => {
-  const user = useAppSelector((state) => state.auth.user);
-  if (!user) return <Navigate to="/login" />;
-  if (roles && !roles.includes(user.role)) return <Navigate to="/" replace />;
-  return children;
-};
-
 export default function AppRoutes() {
   return (
     <BrowserRouter>
@@ -77,9 +70,9 @@ export default function AppRoutes() {
         <Route
           path="/schedules"
           element={
-            <RoleRoute roles={["Admin", "Analyst"]}>
+            <ProtectedRoute>
               <Schedules />
-            </RoleRoute>
+            </ProtectedRoute>
           }
         />
 

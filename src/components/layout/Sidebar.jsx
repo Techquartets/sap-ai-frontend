@@ -19,7 +19,7 @@ const ALL_MENU = [
   { name: "Rule Library",         path: "/rules",    icon: Books,        roles: null },
   { name: "AI Rule Architect",    path: "/architect",icon: GitBranch,    roles: null },
   { name: "Case Management",      path: "/cases",    icon: FolderSimple, roles: null },
-  { name: "Schedules",            path: "/schedules",icon: CalendarBlank,roles: ["Admin", "Analyst"] },
+  { name: "Schedules",            path: "/schedules",icon: CalendarBlank,roles: null },
   { name: "Security",             path: "/security", icon: ShieldCheck,  roles: null },
   { name: "Configurations",       path: "/servers",  icon: HardDrive,    roles: null },
 ];

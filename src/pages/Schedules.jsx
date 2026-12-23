@@ -1,7 +1,7 @@
 /**
- * Schedules.jsx — Rule schedule management (Admin + Analyst).
+ * Schedules.jsx — Rule schedule management for all logged-in users.
  * Admin: view + edit frequency & execution time.
- * Analyst: view only.
+ * Other roles: view only.
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -522,7 +522,7 @@ function isSchedulePaused(schedule) {
 export default function Schedules() {
   const user = useAppSelector((s) => s.auth.user);
   const isAdmin = user?.role === "Admin";
-  const canAccess = user?.role === "Admin" || user?.role === "Analyst";
+  const canAccess = Boolean(user);
 
   const [tab, setTab] = useState("active");
   const [filters, setFilters] = useState({

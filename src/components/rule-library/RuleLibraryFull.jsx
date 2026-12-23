@@ -250,13 +250,11 @@ function FiltersBar({ count, total }) {
 function ActionBar() {
   const dispatch      = useAppDispatch();
   const navigate      = useNavigate();
-  const user          = useAppSelector((s) => s.auth.user);
   const { selected, bulkLoading, list } = useAppSelector((s) => s.rules);
   const has           = selected.length > 0;
   const selectedRules = list.filter((r) => selected.includes(r.id));
   const allHaveSim    = selectedRules.every((r) => Array.isArray(r.simulationHistory) && r.simulationHistory.length > 0);
   const allActive     = selectedRules.every((r) => r.status === "ACTIVE");
-  const canSchedule   = ["Admin", "Analyst"].includes(user?.role);
 
   const handleActivate = () => {
     if (!has) return;
@@ -321,8 +319,7 @@ function ActionBar() {
     Icon: CalendarBlank,
     cls: "bg-gradient-to-b from-purple-500 to-purple-600 hover:from-purple-400 hover:to-purple-500 text-white shadow-sm shadow-purple-900/40 rounded-none",
     onClick: handleSchedule,
-    disabled: !has || bulkLoading || !canSchedule,
-    title: !canSchedule ? "Your role cannot create schedules" : undefined,
+    disabled: !has || bulkLoading,
   },
 ];
 
