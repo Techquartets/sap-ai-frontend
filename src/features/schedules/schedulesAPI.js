@@ -3,7 +3,7 @@ import apiClient from "../../services/apiClient";
 const SCHEDULES_BASE = "/sap/rules/schedules";
 
 export const fetchActiveSchedulesAPI = async (filters = {}) => {
-  const params = new URLSearchParams({ active: "false" });
+  const params = new URLSearchParams({ active: "true" });
   if (filters.environment) params.append("environment", filters.environment);
   if (filters.frequency) params.append("frequency", filters.frequency);
   if (filters.type) params.append("type", filters.type);
