@@ -16,8 +16,10 @@ export const dashboardService = {
 
   // Stream real-time dashboard updates using Server-Sent Events
   streamRealtimeUpdates: (onData, onError) => {
-    // Use relative path for SSE (Vite proxy will handle it)
-    const eventSource = new EventSource('/sap/realtime/stream/');
+    const base = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+    const eventSource = new EventSource(`${base}/sap/realtime/stream/`, {
+      withCredentials: true,
+    });
 
     eventSource.onmessage = (event) => {
       try {

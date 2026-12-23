@@ -137,12 +137,11 @@ export default function Dashboard() {
   // ✅ NEW: Setup backend integration
   const setupBackendIntegration = async () => {
     try {
-      // Test SAP connection
-      const connectionResult = await sapService.testConnection();
+      const [connectionResult, dashboardResult] = await Promise.all([
+        sapService.testConnection(),
+        dashboardService.getDashboardData(),
+      ]);
       setSapConnectionStatus(connectionResult);
-      
-      // Get real-time dashboard data
-      const dashboardResult = await dashboardService.getDashboardData();
       if (dashboardResult.status === 'success') {
         setRealtimeData(dashboardResult.data);
       } else {
