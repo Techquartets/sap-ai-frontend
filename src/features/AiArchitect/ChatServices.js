@@ -1,3 +1,4 @@
+import apiClient from "../../services/apiClient";
 /**
  * chatService.js — API layer for AI chat.
  *
@@ -126,22 +127,12 @@ export async function sendMessage({ message, sessionId, ruleContext }) {
   };
 
   try {
-    const res = await fetch("http://localhost:8000/sap/rule-agent/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        message: message,
-         sessionId: sessionId,
-      }),
-    });
+    const res = await apiClient.post("/sap/rule-agent/", {
+  message,
+  sessionId,
+});
 
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
-    }
-
-    const data = await res.json();
+const data = res.data;
 
     if (data.status !== "success") {
       throw new Error(data.message || "Backend error");
