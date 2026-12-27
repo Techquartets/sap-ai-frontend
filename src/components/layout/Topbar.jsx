@@ -25,6 +25,7 @@ import {
 } from "@phosphor-icons/react";
 import useNotificationStream from "../../hooks/useNotificationStream";
 import LlmSettingsModal from "../settings/LlmSettingsModal";
+import { getStoredColor, getStoredMode, persistColor, persistMode } from "../../theme";
 import {
   markNotificationRead,
   markAllNotificationsRead,
@@ -124,8 +125,8 @@ export default function Topbar() {
   const [notifOpen, setNotifOpen] = useState(false);
   const [settingsDropdownOpen, setSettingsDropdownOpen] = useState(false);
   const [llmSettingsOpen, setLlmSettingsOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(true);
-  const [activeColor, setActiveColor] = useState("purple");
+  const [darkMode, setDarkMode] = useState(() => getStoredMode() !== "light");
+  const [activeColor, setActiveColor] = useState(() => getStoredColor());
 
   const isAdmin = user?.role === "Admin";
 
@@ -137,18 +138,21 @@ export default function Topbar() {
     return () => clearTimeout(t);
   }, [toast, dispatch]);
 
+  useEffect(() => {
+    setDarkMode(getStoredMode() !== "light");
+    setActiveColor(getStoredColor());
+  }, []);
+
   const applyColor = (c) => {
-    document.documentElement.classList.remove(
-      "theme-blue","theme-purple","theme-green","theme-orange","theme-red","theme-teal"
-    );
-    document.documentElement.classList.add(`theme-${c}`);
+    persistColor(c);
     setActiveColor(c);
     setThemeOpen(false);
   };
 
   const toggleMode = () => {
-    document.documentElement.classList.toggle("light");
-    setDarkMode(!darkMode);
+    const nextDark = !darkMode;
+    persistMode(nextDark ? "dark" : "light");
+    setDarkMode(nextDark);
   };
 
   const closeAll = () => {
@@ -157,6 +161,20 @@ export default function Topbar() {
     setNotifOpen(false);
     setSettingsDropdownOpen(false);
   };
+
+  useEffect(() => {
+    if (!themeOpen && !userOpen && !notifOpen) return undefined;
+    const onPointerDown = (event) => {
+      if (!event.target.closest("[data-topbar-root]")) {
+        setThemeOpen(false);
+        setUserOpen(false);
+        setNotifOpen(false);
+        setSettingsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [themeOpen, userOpen, notifOpen]);
 
   const handleNotificationClick = async (notification) => {
     if (!notification.read) {
@@ -175,7 +193,8 @@ export default function Topbar() {
 
   return (
     <div
-      className="h-14 flex-shrink-0 flex items-center justify-between px-5 border-b border-[var(--border)] bg-[var(--card)] relative z-30"
+      data-topbar-root
+      className="h-14 flex-shrink-0 flex items-center justify-between px-5 border-b border-[var(--border)] bg-[var(--card)] relative z-40"
       onClick={(e) => { if (e.target === e.currentTarget) closeAll(); }}
     >
       {/* LEFT — breadcrumb placeholder */}
@@ -214,7 +233,7 @@ export default function Topbar() {
           </button>
 
           {themeOpen && (
-            <div className="absolute right-0 top-11 w-44 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl p-1.5 z-50">
+            <div className="absolute right-0 top-11 w-44 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl p-1.5 z-[80]">
               <p className="px-2 py-1.5 text-[10px] font-semibold text-[var(--muted)] uppercase tracking-widest">
                 Color Scheme
               </p>
@@ -265,7 +284,7 @@ export default function Topbar() {
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 top-11 w-96 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl z-50 overflow-hidden">
+            <div className="absolute right-0 top-11 w-96 max-w-[calc(100vw-2rem)] bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl z-[80] overflow-hidden">
               <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
                 <div>
                   <p className="text-[13px] font-semibold text-[var(--text)]">Notifications</p>
@@ -351,7 +370,7 @@ export default function Topbar() {
           </button>
 
           {userOpen && (
-            <div className="absolute right-0 top-11 w-58 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl z-50 overflow-hidden min-w-[220px]">
+            <div className="absolute right-0 top-11 w-58 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl z-[80] overflow-hidden min-w-[220px]">
               {/* User header */}
               <div className="p-3.5 flex items-center gap-3 border-b border-[var(--border)]">
                 <div className="w-9 h-9 rounded-full bg-[var(--primary)] flex items-center justify-center text-sm font-bold text-white flex-shrink-0">

@@ -164,7 +164,7 @@ function Modal({ onClose, children, width = "max-w-xl" }) {
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className={`relative w-full ${width} bg-[#111827] border border-white/10 rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto`}>
+      <div className={`relative w-full ${width} bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto`}>
         {children}
       </div>
     </div>
@@ -382,7 +382,8 @@ function deployEnvColumnLabel(rule, builtins, customList) {
 // ─── Rule Table ───────────────────────────────────────────────────────────────
 function RuleTable({ rules }) {
   const dispatch = useAppDispatch();
-  const { selected } = useAppSelector((s) => s.rules);
+  const { selected, search, statusFilter, moduleFilter } = useAppSelector((s) => s.rules);
+  const hasActiveFilters = Boolean(search) || statusFilter !== "ALL" || moduleFilter !== "ALL";
   const builtins = useAppSelector((s) => s.servers?.builtins ?? []);
   const customList = useAppSelector((s) => s.servers?.list ?? []);
   const allIds     = rules.map((r) => r.id);
@@ -420,7 +421,7 @@ function RuleTable({ rules }) {
             {rules.length === 0 && (
               <tr>
                 <td colSpan={11} className="py-14 text-center text-[var(--muted)] text-sm">
-                  No rules match your current filters.
+                  {hasActiveFilters ? "No rules match your current filters." : "No rules found."}
                 </td>
               </tr>
             )}

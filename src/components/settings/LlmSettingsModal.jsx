@@ -18,7 +18,7 @@ function Field({ label, children, hint }) {
 }
 
 function inputClass(extra = "") {
-  return `w-full p-2.5 rounded-lg bg-[#0d1117] border border-[var(--border)] text-[13px] text-[var(--text)] ${extra}`;
+  return `w-full p-2.5 rounded-lg bg-[var(--input-bg)] border border-[var(--border)] text-[13px] text-[var(--text)] ${extra}`;
 }
 
 function modelKey(provider, model) {
@@ -487,7 +487,7 @@ export default function LlmSettingsModal({ onClose }) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-2xl max-h-[90vh] overflow-hidden bg-[#111827] rounded-2xl border border-[var(--border)] flex flex-col">
+      <div className="w-full max-w-2xl max-h-[90vh] overflow-hidden bg-[var(--card)] rounded-2xl border border-[var(--border)] flex flex-col">
         <div className="flex items-center justify-between p-5 border-b border-[var(--border)]">
           <div>
             <h2 className="text-lg font-semibold text-[var(--text)]">LLM Configurations</h2>
@@ -512,7 +512,7 @@ export default function LlmSettingsModal({ onClose }) {
           ) : (
             <>
               {error && (
-                <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-[13px] text-red-300">
+                <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-[13px] text-[var(--danger-text)]">
                   {error}
                 </div>
               )}
@@ -529,7 +529,7 @@ export default function LlmSettingsModal({ onClose }) {
                     {activeModelSummary.label}
                   </p>
                   {activeModelSummary.orphaned && (
-                    <p className="text-[11px] text-amber-300 mt-1">
+                    <p className="text-[11px] text-amber-600 mt-1">
                       This model is no longer in Model & Pricing. Select a valid model before
                       saving.
                     </p>
@@ -749,7 +749,7 @@ export default function LlmSettingsModal({ onClose }) {
             if (e.target === e.currentTarget) setModelPricingOpen(false);
           }}
         >
-          <div className="w-full max-w-3xl max-h-[90vh] overflow-hidden bg-[#111827] rounded-2xl border border-[var(--border)] flex flex-col">
+          <div className="w-full max-w-3xl max-h-[90vh] overflow-hidden bg-[var(--card)] rounded-2xl border border-[var(--border)] flex flex-col">
             <div className="flex items-center justify-between p-5 border-b border-[var(--border)]">
               <div>
                 <h3 className="text-lg font-semibold text-[var(--text)]">Model & Pricing</h3>
@@ -768,7 +768,7 @@ export default function LlmSettingsModal({ onClose }) {
 
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {pricingError && (
-                <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-[13px] text-red-300">
+                <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-[13px] text-[var(--danger-text)]">
                   {pricingError}
                 </div>
               )}
@@ -883,7 +883,7 @@ export default function LlmSettingsModal({ onClose }) {
                     />
                   </Field>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
                     <Field label="Prompt Price ($/1M tokens)">
                       <input
                         type="number"

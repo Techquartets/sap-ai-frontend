@@ -102,7 +102,7 @@ function Toast({ msg, onClose }) {
   useEffect(() => { const t = setTimeout(onClose, 3500); return () => clearTimeout(t); }, [onClose]);
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="bg-[#1a2035] border border-[var(--border)] rounded-2xl shadow-2xl px-6 py-5 max-w-sm w-full mx-4 text-center space-y-4">
+      <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl px-6 py-5 max-w-sm w-full mx-4 text-center space-y-4">
         <CheckFat size={28} weight="fill" className="text-emerald-400 mx-auto" />
         <p className="text-[14px] font-semibold text-[var(--text)]">{msg}</p>
         <button onClick={onClose} className="px-6 py-2 rounded-xl bg-[var(--primary)] hover:opacity-90 text-white text-[13px] font-semibold transition-opacity">OK</button>
@@ -136,7 +136,7 @@ function AssignPanel({ caseId, currentUser, onAssign, onClose }) {
   return (
     <div className="fixed inset-0 z-[55] flex" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="flex-1 bg-black/40" onClick={onClose} />
-      <div className="w-[320px] bg-[#0f1520] border-l border-[var(--border)] flex flex-col shadow-2xl">
+      <div className="w-[320px] bg-[var(--card)] border-l border-[var(--border)] flex flex-col shadow-2xl">
         <div className="flex items-center justify-between px-4 py-3.5 border-b border-[var(--border)]">
           <h3 className="text-[13px] font-semibold text-[var(--text)]">Available Investigators</h3>
           <button onClick={onClose} className="p-1.5 rounded-lg text-[var(--muted)] hover:bg-white/5"><X size={15} /></button>
@@ -274,7 +274,7 @@ export function CaseModal({ caseId, onClose, onUpdate }) {
       {/* Modal */}
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-[3px]"
         onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-        <div className="relative flex flex-col bg-[#0b0f1a] border border-[var(--border)] rounded-2xl shadow-2xl"
+        <div className="relative flex flex-col bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl"
           style={{ width: "min(820px, 96vw)", height: "min(92vh, 920px)" }}>
 
           {/* Sticky header */}
@@ -795,7 +795,7 @@ export function CaseModal({ caseId, onClose, onUpdate }) {
           </div>
 
           {/* ── Sticky footer ────────────────────────────────────────────────── */}
-          <div className="flex-shrink-0 px-6 py-3 border-t border-[var(--border)] bg-[#0b0f1a]">
+          <div className="flex-shrink-0 px-6 py-3 border-t border-[var(--border)] bg-[var(--card)]">
 
             {/* CASE CLOSED — only show Close */}
             {isClosed ? (
@@ -1110,7 +1110,7 @@ export default function CaseManagement() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--border)]">
-                    {filtered.length === 0 && <tr><td colSpan={8} className="px-4 py-12 text-center text-[var(--muted)] text-sm">No cases match your filters.</td></tr>}
+                    {filtered.length === 0 && <tr><td colSpan={8} className="px-4 py-12 text-center text-[var(--muted)] text-sm">{(search || statusF !== "All Status" || closureF !== "All Resolutions") ? "No cases match your filters." : "No cases found."}</td></tr>}
                     {filtered.map(c => (
                       (() => {
                         const matchedRiskLevel = resolveRiskLevelByAmount(c.amountValue, riskConfigs);

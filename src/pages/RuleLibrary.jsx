@@ -271,14 +271,14 @@ export default function RuleLibrary() {
 
           {/* Error */}
           {apiError && (
-            <div className="mx-6 mt-4 p-3 rounded-lg bg-red-500/20 border border-red-500/30 text-red-300 text-[12px]">
+            <div className="mx-6 mt-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-[var(--danger-text)] text-[12px]">
               ⚠️ {apiError}
             </div>
           )}
 
           {/* SAP Connected */}
           {sapStatus && sapStatus.status === "connected" && (
-            <div className="mx-6 mt-4 p-3 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[12px]">
+            <div className="mx-6 mt-4 p-3 rounded-lg bg-[var(--success-bg)] border border-[var(--success-border)] text-[var(--success-text)] text-[12px]">
               ✓ SAP Connected and ready for rule deployment
             </div>
           )}

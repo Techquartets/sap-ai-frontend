@@ -103,7 +103,7 @@ function Markdown({ text }) {
         const parts    = line.split(/\*\*(.+?)\*\*/g);
         const rendered = parts.map((p, j) =>
           j % 2 === 1
-            ? <strong key={j} className="text-white font-semibold">{p}</strong>
+            ? <strong key={j} className="text-[var(--text)] font-semibold">{p}</strong>
             : <span key={j}>{p}</span>
         );
         if (line.startsWith("- ") || line.startsWith("• ")) {
@@ -113,7 +113,7 @@ function Markdown({ text }) {
 
           const bulletRendered = bulletParts.map((p, j) =>
             j % 2 === 1
-              ? <strong key={j} className="text-white font-semibold">{p}</strong>
+              ? <strong key={j} className="text-[var(--text)] font-semibold">{p}</strong>
               : <span key={j}>{p}</span>
           );
 
@@ -138,7 +138,7 @@ function CDSBlock({ code }) {
     <div className="mt-3 border border-[var(--border)] rounded-xl overflow-hidden">
       <button
         onClick={() => setOpen(o => !o)}
-        className="w-full flex items-center gap-2 px-4 py-2.5 bg-[#0f1520] hover:bg-[#131c2e] transition-colors text-left"
+        className="w-full flex items-center gap-2 px-4 py-2.5 bg-[var(--input-bg)] hover:bg-[var(--bg)] transition-colors text-left"
       >
         <Code size={13} className="text-blue-400" />
         <span className="text-[12px] font-semibold text-blue-400">
@@ -165,19 +165,19 @@ function AiMessage({ msg }) {
         <Robot size={15} weight="fill" className="text-blue-400" />
       </div>
       <div className="flex-1 max-w-[760px]">
-        <div className="bg-[#111827] border border-[#1e2d40] rounded-2xl rounded-tl-sm px-5 py-4">
-          <div className="text-[13px] text-[#a0aec0] leading-relaxed">
+        <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl rounded-tl-sm px-5 py-4">
+          <div className="text-[13px] text-[var(--text)] leading-relaxed">
             <Markdown text={msg.text} />
           </div>
           {msg.type === "rule_result" && msg.cds && (
             <>
-              <div className="mt-3 flex items-center gap-6 px-4 py-2.5 rounded-lg bg-[#0f1520] border border-[#1e2d40]">
+              <div className="mt-3 flex items-center gap-6 px-4 py-2.5 rounded-lg bg-[var(--input-bg)] border border-[var(--border)]">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-semibold text-[#4a5568] uppercase tracking-widest">Module:</span>
+                  <span className="text-[10px] font-semibold text-[var(--muted)] uppercase tracking-widest">Module:</span>
                   <span className="text-[12px] font-bold text-blue-300">{msg.module}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-semibold text-[#4a5568] uppercase tracking-widest">Risk:</span>
+                  <span className="text-[10px] font-semibold text-[var(--muted)] uppercase tracking-widest">Risk:</span>
                   <span className={`text-[12px] font-bold ${msg.riskScore >= 75 ? "text-red-400" : msg.riskScore >= 50 ? "text-amber-400" : "text-green-400"}`}>
                     {msg.riskScore}
                   </span>
@@ -187,7 +187,7 @@ function AiMessage({ msg }) {
             </>
           )}
         </div>
-        <p className="text-[10px] text-[#4a5568] mt-1.5 pl-1">{msg.timestamp}</p>
+        <p className="text-[10px] text-[var(--muted)] mt-1.5 pl-1">{msg.timestamp}</p>
       </div>
     </div>
   );
@@ -196,14 +196,14 @@ function AiMessage({ msg }) {
 function UserMessage({ msg }) {
   return (
     <div className="flex items-start gap-3 flex-row-reverse">
-      <div className="w-8 h-8 rounded-full bg-[#2d3748] border border-[#3d4a5c] flex items-center justify-center flex-shrink-0 mt-0.5">
-        <User size={14} className="text-[#718096]" />
+      <div className="w-8 h-8 rounded-full bg-[var(--input-bg)] border border-[var(--border)] flex items-center justify-center flex-shrink-0 mt-0.5">
+        <User size={14} className="text-[var(--muted)]" />
       </div>
       <div className="flex-1 max-w-[680px] flex flex-col items-end">
         <div className="bg-[#174dc0] rounded-2xl rounded-tr-sm px-5 py-3.5 shadow-lg shadow-blue-900/30">
           <p className="text-[13px] text-white leading-relaxed">{msg.text}</p>
         </div>
-        <p className="text-[10px] text-[#4a5568] mt-1.5 pr-1">{msg.timestamp}</p>
+        <p className="text-[10px] text-[var(--muted)] mt-1.5 pr-1">{msg.timestamp}</p>
       </div>
     </div>
   );
@@ -215,7 +215,7 @@ function TypingIndicator() {
       <div className="w-8 h-8 rounded-full bg-blue-600/25 border border-blue-500/40 flex items-center justify-center flex-shrink-0 mt-0.5">
         <Robot size={15} weight="fill" className="text-blue-400" />
       </div>
-      <div className="bg-[#111827] border border-[#1e2d40] rounded-2xl rounded-tl-sm px-5 py-4">
+      <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl rounded-tl-sm px-5 py-4">
         <div className="flex items-center gap-1.5">
           {[0, 1, 2].map(i => (
             <div

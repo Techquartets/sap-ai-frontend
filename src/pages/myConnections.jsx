@@ -110,7 +110,7 @@ function ServerFormModal() {
   };
 
   const inputCls = (key) =>
-    `w-full px-3.5 py-2.5 rounded-lg bg-[#0d1117] border ${
+    `w-full px-3.5 py-2.5 rounded-lg bg-[var(--input-bg)] border ${
       errors[key] ? "border-red-500" : "border-[var(--border)]"
     } text-sm text-[var(--text)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--primary)] transition-colors`;
 
@@ -119,8 +119,8 @@ function ServerFormModal() {
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
       onClick={e => { if (e.target === e.currentTarget) dispatch(closeModal()); }}
     >
-      <div className="relative w-full max-w-md bg-[#111827] border border-white/10 rounded-2xl shadow-2xl">
-        <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-white/8">
+      <div className="relative w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl">
+        <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-[var(--border)]">
           <div>
             <h2 className="text-[15px] font-semibold text-[var(--text)]">
               {isEdit ? "Edit Server Connection" : "Add Server Connection"}
@@ -168,7 +168,7 @@ function ServerFormModal() {
             <CheckCircle size={15} weight="bold" />
             {isEdit ? "Save Changes" : "Add Server"}
           </button>
-          <button onClick={() => dispatch(closeModal())} className="px-4 py-2.5 rounded-xl border border-white/10 text-[var(--muted)] text-sm hover:bg-white/5 hover:text-[var(--text)] transition-colors">
+          <button onClick={() => dispatch(closeModal())} className="px-4 py-2.5 rounded-xl border border-[var(--border)] text-[var(--muted)] text-sm hover:bg-white/5 hover:text-[var(--text)] transition-colors">
             Cancel
           </button>
         </div>
@@ -188,7 +188,7 @@ function DeleteConfirmModal() {
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
       onClick={e => { if (e.target === e.currentTarget) dispatch(clearDelete()); }}
     >
-      <div className="w-full max-w-sm bg-[#111827] border border-white/10 rounded-2xl shadow-2xl px-6 py-7 text-center space-y-5">
+      <div className="w-full max-w-sm bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl px-6 py-7 text-center space-y-5">
         <div className="w-14 h-14 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center mx-auto">
           <Trash size={24} weight="fill" className="text-red-400" />
         </div>
@@ -203,7 +203,7 @@ function DeleteConfirmModal() {
           <button onClick={() => dispatch(deleteServer(deleteTarget.id))} className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-colors">
             Remove
           </button>
-          <button onClick={() => dispatch(clearDelete())} className="flex-1 py-2.5 rounded-xl border border-white/10 text-[var(--muted)] text-sm hover:bg-white/5 transition-colors">
+          <button onClick={() => dispatch(clearDelete())} className="flex-1 py-2.5 rounded-xl border border-[var(--border)] text-[var(--muted)] text-sm hover:bg-white/5 transition-colors">
             Cancel
           </button>
         </div>
@@ -243,8 +243,8 @@ function RiskConfigModal({ open, onClose }) {
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className="w-full max-w-md bg-[#111827] border border-white/10 rounded-2xl shadow-2xl">
-        <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-white/8">
+      <div className="w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl">
+        <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-[var(--border)]">
           <div>
             <h2 className="text-[15px] font-semibold text-[var(--text)]">Config Risk Level</h2>
             <p className="text-xs text-[var(--muted)] mt-0.5">Set case amount thresholds (max 1 crore)</p>
@@ -260,7 +260,7 @@ function RiskConfigModal({ open, onClose }) {
             <select
               value={level}
               onChange={(e) => setLevel(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0d1117] border border-[var(--border)] text-sm text-[var(--text)] focus:outline-none focus:border-[var(--primary)]"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--input-bg)] border border-[var(--border)] text-sm text-[var(--text)] focus:outline-none focus:border-[var(--primary)]"
             >
               {RISK_LEVELS.map((r) => <option key={r} value={r}>{r}</option>)}
             </select>
@@ -278,7 +278,7 @@ function RiskConfigModal({ open, onClose }) {
                 setError("");
               }}
               placeholder="e.g. 2500000"
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0d1117] border border-[var(--border)] text-sm text-[var(--text)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--primary)]"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--input-bg)] border border-[var(--border)] text-sm text-[var(--text)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--primary)]"
             />
             <p className="text-[11px] text-[var(--muted)] mt-1">Max allowed: 10000000</p>
           </div>
@@ -293,7 +293,7 @@ function RiskConfigModal({ open, onClose }) {
             </div>
           )}
           {saved.length > 0 && (
-            <div className="rounded-lg border border-white/10 p-3 space-y-1.5">
+            <div className="rounded-lg border border-[var(--border)] p-3 space-y-1.5">
               {saved.map((x) => (
                 <p key={x.level} className="text-[12px] text-[var(--muted)]">
                   {x.level}: <span className="text-[var(--text)] font-semibold">{x.maxValue.toLocaleString("en-US")}</span>
@@ -308,7 +308,7 @@ function RiskConfigModal({ open, onClose }) {
             <CheckCircle size={15} weight="bold" />
             Save Config
           </button>
-          <button onClick={onClose} className="px-4 py-2.5 rounded-xl border border-white/10 text-[var(--muted)] text-sm hover:bg-white/5 transition-colors">
+          <button onClick={onClose} className="px-4 py-2.5 rounded-xl border border-[var(--border)] text-[var(--muted)] text-sm hover:bg-white/5 transition-colors">
             Close
           </button>
         </div>

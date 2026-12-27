@@ -55,19 +55,19 @@ import {
 
 const ROLE_STYLE = {
   Admin:
-    "bg-blue-500/20 text-blue-300 border border-blue-500/30",
+    "bg-blue-500/20 text-blue-300 [.light_&]:text-blue-800 border border-blue-500/30",
 
   Analyst:
-    "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30",
+    "bg-cyan-500/20 text-cyan-300 [.light_&]:text-cyan-800 border border-cyan-500/30",
 
   Investigator:
-    "bg-blue-500/20 text-blue-300 border border-blue-500/30",
+    "bg-blue-500/20 text-blue-300 [.light_&]:text-blue-800 border border-blue-500/30",
 
   Manager:
-    "bg-purple-500/20 text-purple-300 border border-purple-500/30",
+    "bg-purple-500/20 text-purple-300 [.light_&]:text-purple-800 border border-purple-500/30",
 
   "Task Processor":
-    "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30",
+    "bg-cyan-500/20 text-cyan-300 [.light_&]:text-cyan-800 border border-cyan-500/30",
 };
 
 function RoleBadge({ role }) {
@@ -75,7 +75,7 @@ function RoleBadge({ role }) {
     <span
       className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium ${
         ROLE_STYLE[role] ||
-        "bg-gray-500/20 text-gray-300"
+        "bg-gray-500/20 text-gray-300 [.light_&]:text-gray-800"
       }`}
     >
       {role}
@@ -271,7 +271,7 @@ function ActiveSessionsTable({ isAdmin }) {
                           })
                         )
                       }
-                      className="text-gray-400 hover:text-white"
+                      className="text-[var(--muted)] hover:text-white"
                       title="Edit user"
                     >
                       <PencilSimple size={16} />
@@ -460,7 +460,7 @@ function CreateUserModal() {
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
 
-      <div className="w-full max-w-md bg-[#111827] rounded-2xl border border-[var(--border)] p-6">
+      <div className="w-full max-w-md bg-[var(--card)] rounded-2xl border border-[var(--border)] p-6">
 
         <div className="flex justify-between items-center mb-6">
 
@@ -469,7 +469,7 @@ function CreateUserModal() {
               Create New User
             </h2>
 
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-[var(--muted)]">
               Add a user to the system
             </p>
           </div>
@@ -488,7 +488,7 @@ function CreateUserModal() {
 
           <input
             placeholder="Full Name"
-            className="w-full p-3 rounded-lg bg-[#0d1117]"
+            className="w-full p-3 rounded-lg bg-[var(--input-bg)] text-[var(--text)] border border-[var(--border)]"
             onChange={(e) =>
               setForm({
                 ...form,
@@ -499,7 +499,7 @@ function CreateUserModal() {
 
           <input
             placeholder="Email"
-            className="w-full p-3 rounded-lg bg-[#0d1117]"
+            className="w-full p-3 rounded-lg bg-[var(--input-bg)] text-[var(--text)] border border-[var(--border)]"
             onChange={(e) =>
               setForm({
                 ...form,
@@ -511,7 +511,7 @@ function CreateUserModal() {
           <input
             type="password"
             placeholder="Password"
-            className="w-full p-3 rounded-lg bg-[#0d1117]"
+            className="w-full p-3 rounded-lg bg-[var(--input-bg)] text-[var(--text)] border border-[var(--border)]"
             onChange={(e) =>
               setForm({
                 ...form,
@@ -521,7 +521,7 @@ function CreateUserModal() {
           />
 
           <select
-            className="w-full p-3 rounded-lg bg-[#0d1117]"
+            className="w-full p-3 rounded-lg bg-[var(--input-bg)] text-[var(--text)] border border-[var(--border)]"
             onChange={(e) =>
               setForm({
                 ...form,
@@ -585,7 +585,7 @@ function EditUserModal() {
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
 
-      <div className="w-full max-w-md bg-[#111827] rounded-2xl border border-[var(--border)] p-6">
+      <div className="w-full max-w-md bg-[var(--card)] rounded-2xl border border-[var(--border)] p-6">
 
         <div className="flex justify-between items-center mb-6">
 
@@ -607,7 +607,7 @@ function EditUserModal() {
 
           <input
             value={form.name}
-            className="w-full p-3 rounded-lg bg-[#0d1117]"
+            className="w-full p-3 rounded-lg bg-[var(--input-bg)] text-[var(--text)] border border-[var(--border)]"
             onChange={(e) =>
               setForm({
                 ...form,
@@ -618,7 +618,7 @@ function EditUserModal() {
 
           <input
             value={form.email}
-            className="w-full p-3 rounded-lg bg-[#0d1117]"
+            className="w-full p-3 rounded-lg bg-[var(--input-bg)] text-[var(--text)] border border-[var(--border)]"
             onChange={(e) =>
               setForm({
                 ...form,
@@ -629,7 +629,7 @@ function EditUserModal() {
 
           <select
             value={form.role}
-            className="w-full p-3 rounded-lg bg-[#0d1117]"
+            className="w-full p-3 rounded-lg bg-[var(--input-bg)] text-[var(--text)] border border-[var(--border)]"
             onChange={(e) =>
               setForm({
                 ...form,
@@ -678,7 +678,7 @@ function DeleteUserModal() {
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
 
-      <div className="w-full max-w-sm bg-[#111827] rounded-2xl border border-[var(--border)] p-6">
+      <div className="w-full max-w-sm bg-[var(--card)] rounded-2xl border border-[var(--border)] p-6">
 
         <div className="text-center space-y-5">
 
@@ -693,7 +693,7 @@ function DeleteUserModal() {
               Delete User
             </h2>
 
-            <p className="text-sm text-gray-400 mt-2">
+            <p className="text-sm text-[var(--muted)] mt-2">
               Are you sure you want to delete{" "}
               <span className="text-white">
                 {activeUser.email}

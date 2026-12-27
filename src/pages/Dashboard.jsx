@@ -30,11 +30,12 @@ import {
 // ✅ NEW: Import backend services
 import { dashboardService } from "../services/dashboardService";
 import { sapService } from "../services/sapService";
+import useChartTheme from "../hooks/useChartTheme";
 
 const CustomTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-[#1a2035] border border-[var(--border)] rounded-xl px-3 py-2.5 shadow-2xl">
+    <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2.5 shadow-2xl">
       {label && <p className="text-[10px] font-semibold text-[var(--muted)] uppercase tracking-wider mb-1.5">{label}</p>}
       {payload.map((p, i) => (
         <p key={i} className="text-[12px] font-semibold" style={{ color: p.color }}>
@@ -47,17 +48,17 @@ const CustomTooltip = ({ active, payload, label }) => {
 
 const RISK_TEXT  = s => s>=90?"text-red-400":s>=75?"text-orange-400":s>=60?"text-yellow-400":"text-green-400";
 const STATUS_CLS = {
-  "New":          "bg-blue-500/20 text-blue-300 border border-blue-500/30",
-  "Investigating":"bg-amber-500/20 text-amber-300 border border-amber-500/30",
-  "AI Assisted":  "bg-purple-500/20 text-purple-300 border border-purple-500/30",
-  "Closed":       "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30",
-  "Escalated":    "bg-red-500/20 text-red-300 border border-red-500/30",
+  "New":          "bg-blue-500/20 text-blue-300 [.light_&]:text-blue-800 border border-blue-500/30",
+  "Investigating":"bg-amber-500/20 text-amber-300 [.light_&]:text-amber-800 border border-amber-500/30",
+  "AI Assisted":  "bg-purple-500/20 text-purple-300 [.light_&]:text-purple-800 border border-purple-500/30",
+  "Closed":       "bg-emerald-500/20 text-emerald-300 [.light_&]:text-emerald-800 border border-emerald-500/30",
+  "Escalated":    "bg-red-500/20 text-red-300 [.light_&]:text-red-800 border border-red-500/30",
 };
 const MODULE_CLS = {
-  FI:"bg-indigo-500/20 text-indigo-300", MM:"bg-violet-500/20 text-violet-300",
-  SD:"bg-cyan-500/20 text-cyan-300",     CO:"bg-teal-500/20 text-teal-300",
-  PP:"bg-blue-500/20 text-blue-300",     HR:"bg-orange-500/20 text-orange-300",
-  Multi:"bg-gray-500/20 text-gray-300",
+  FI:"bg-indigo-500/20 text-indigo-300 [.light_&]:text-indigo-800", MM:"bg-violet-500/20 text-violet-300 [.light_&]:text-violet-800",
+  SD:"bg-cyan-500/20 text-cyan-300 [.light_&]:text-cyan-800",     CO:"bg-teal-500/20 text-teal-300 [.light_&]:text-teal-800",
+  PP:"bg-blue-500/20 text-blue-300 [.light_&]:text-blue-800",     HR:"bg-orange-500/20 text-orange-300 [.light_&]:text-orange-800",
+  Multi:"bg-gray-500/20 text-gray-300 [.light_&]:text-gray-800",
 };
 
 function KpiCard({ label, value, sub, subCls, Icon, iconCls, onClick, loading }) {
@@ -114,6 +115,7 @@ export default function Dashboard() {
   const [sapConnectionStatus, setSapConnectionStatus] = useState(null);
   const [realtimeData, setRealtimeData] = useState(null);
   const [apiError, setApiError] = useState(null);
+  const chartTheme = useChartTheme();
 
   // Only filter by active rule IDs if rules are loaded AND some are active/deployed.
   // Pass null otherwise so detectionsAPI uses full dataset (not empty array = 0).
@@ -228,13 +230,13 @@ export default function Dashboard() {
 
             {/* ✅ NEW: SAP Connection Status & Error Display */}
             {apiError && (
-              <div className="p-3 rounded-lg bg-red-500/20 border border-red-500/30 text-red-300 text-[12px]">
+              <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-[var(--danger-text)] text-[12px]">
                 ⚠️ API Error: {apiError}
               </div>
             )}
             
             {sapConnectionStatus && sapConnectionStatus.status === 'connected' && (
-              <div className="p-3 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[12px]">
+              <div className="p-3 rounded-lg bg-[var(--success-bg)] border border-[var(--success-border)] text-[var(--success-text)] text-[12px]">
                 ✓ SAP Connected • Badge: {sapConnectionStatus.badge} • Notifications: {sapConnectionStatus.notifications}
               </div>
             )}
@@ -305,10 +307,10 @@ export default function Dashboard() {
                 onClick={()=>toCase()}>
                 <ResponsiveContainer width="100%" height={190}>
                   <BarChart data={barData} margin={{top:0,right:0,left:-22,bottom:0}}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false}/>
-                    <XAxis dataKey="name" tick={{fontSize:10,fill:"rgba(255,255,255,0.4)"}} axisLine={false} tickLine={false}/>
-                    <YAxis tick={{fontSize:10,fill:"rgba(255,255,255,0.4)"}} axisLine={false} tickLine={false}/>
-                    <Tooltip content={<CustomTooltip/>} cursor={{fill:"rgba(255,255,255,0.04)"}}/>
+                    <CartesianGrid strokeDasharray="3 3" stroke={chartTheme.grid} vertical={false}/>
+                    <XAxis dataKey="name" tick={{fontSize:10,fill:chartTheme.tick}} axisLine={false} tickLine={false}/>
+                    <YAxis tick={{fontSize:10,fill:chartTheme.tick}} axisLine={false} tickLine={false}/>
+                    <Tooltip content={<CustomTooltip/>} cursor={{fill:chartTheme.cursor}}/>
                     <Bar dataKey="value" radius={[4,4,0,0]} maxBarSize={48}>{barData.map((d,i)=><Cell key={i} fill={d.fill}/>)}</Bar>
                   </BarChart>
                 </ResponsiveContainer>
@@ -347,9 +349,9 @@ export default function Dashboard() {
                         <linearGradient id="gDet"  x1="0" y1="0" x2="0" y2="1"><stop offset="5%"  stopColor="#ef4444" stopOpacity={0.25}/><stop offset="95%" stopColor="#ef4444" stopOpacity={0.02}/></linearGradient>
                         <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1"><stop offset="5%"  stopColor="#14b8a6" stopOpacity={0.25}/><stop offset="95%" stopColor="#14b8a6" stopOpacity={0.02}/></linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false}/>
-                      <XAxis dataKey="label" tick={{fontSize:11,fill:"rgba(255,255,255,0.4)"}} axisLine={false} tickLine={false}/>
-                      <YAxis tick={{fontSize:11,fill:"rgba(255,255,255,0.4)"}} axisLine={false} tickLine={false}/>
+                      <CartesianGrid strokeDasharray="3 3" stroke={chartTheme.grid} vertical={false}/>
+                      <XAxis dataKey="label" tick={{fontSize:11,fill:chartTheme.tick}} axisLine={false} tickLine={false}/>
+                      <YAxis tick={{fontSize:11,fill:chartTheme.tick}} axisLine={false} tickLine={false}/>
                       <Tooltip content={<CustomTooltip/>}/>
                       <Area type="monotone" dataKey="detected" name="Detected" stroke="#ef4444" strokeWidth={2} fill="url(#gDet)"/>
                       <Area type="monotone" dataKey="baseline" name="Baseline" stroke="#14b8a6" strokeWidth={2} fill="url(#gBase)"/>
@@ -364,9 +366,9 @@ export default function Dashboard() {
                 ) : (
                   <ResponsiveContainer width="100%" height={190}>
                     <LineChart data={sapPerf} margin={{top:5,right:10,left:-22,bottom:0}}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false}/>
-                      <XAxis dataKey="time" tick={{fontSize:11,fill:"rgba(255,255,255,0.4)"}} axisLine={false} tickLine={false}/>
-                      <YAxis tick={{fontSize:11,fill:"rgba(255,255,255,0.4)"}} axisLine={false} tickLine={false}/>
+                      <CartesianGrid strokeDasharray="3 3" stroke={chartTheme.grid} vertical={false}/>
+                      <XAxis dataKey="time" tick={{fontSize:11,fill:chartTheme.tick}} axisLine={false} tickLine={false}/>
+                      <YAxis tick={{fontSize:11,fill:chartTheme.tick}} axisLine={false} tickLine={false}/>
                       <Tooltip content={<CustomTooltip/>}/>
                       <Line type="monotone" dataKey="throughput" name="Throughput" stroke="#f59e0b" strokeWidth={2.5} dot={false} activeDot={{r:4}}/>
                       <Line type="monotone" dataKey="latency"    name="Latency"    stroke="#3b82f6" strokeWidth={2.5} dot={false} activeDot={{r:4}}/>
@@ -397,7 +399,7 @@ export default function Dashboard() {
                       <tr key={i} className="hover:bg-white/[0.02] cursor-pointer transition-colors" onClick={()=>navigate("/rules")}>
                         <td className="px-4 py-3 text-[13px] text-[var(--text)]">{r.name}</td>
                         <td className="px-4 py-3 text-[13px] font-bold text-[var(--text)]">{r.detections}</td>
-                        <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded text-[10px] font-bold ${MODULE_CLS[r.module]||"bg-gray-500/20 text-gray-300"}`}>{r.module}</span></td>
+                        <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded text-[10px] font-bold ${MODULE_CLS[r.module]||"bg-gray-500/20 text-gray-300 [.light_&]:text-gray-800"}`}>{r.module}</span></td>
                         <td className="px-4 py-3">
                           {r.trend==="up"   && <ArrowUpRight  size={16} className="text-emerald-400"/>}
                           {r.trend==="down" && <ArrowDownRight size={16} className="text-red-400"/>}

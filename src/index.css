@@ -1,6 +1,5 @@
-@import "tailwindcss";
-
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+@import "tailwindcss";
 
 body {
   font-family: 'Inter', sans-serif;
@@ -8,24 +7,41 @@ body {
   color: var(--text);
 }
 
-
 /* DARK DEFAULT */
 :root {
+  color-scheme: dark;
   --bg: #0B1220;
   --card: #111827;
   --border: #1F2937;
   --text: #F9FAFB;
   --muted: #9CA3AF;
   --primary: #2563EB;
+  --input-bg: #0d1117;
+  --chart-tick: #9CA3AF;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-cursor: rgba(255, 255, 255, 0.04);
+  --success-bg: rgba(16, 185, 129, 0.16);
+  --success-border: rgba(16, 185, 129, 0.35);
+  --success-text: #6EE7B7;
+  --danger-text: #FCA5A5;
 }
 
 /* LIGHT MODE */
 .light {
+  color-scheme: light;
   --bg: #F9FAFB;
   --card: #ffffff;
   --border: #E5E7EB;
   --text: #111827;
-  --muted: #6B7280;
+  --muted: #4B5563;
+  --input-bg: #F3F4F6;
+  --chart-tick: #4B5563;
+  --chart-grid: rgba(17, 24, 39, 0.08);
+  --chart-cursor: rgba(17, 24, 39, 0.04);
+  --success-bg: #ECFDF5;
+  --success-border: #A7F3D0;
+  --success-text: #047857;
+  --danger-text: #B91C1C;
 }
 
 /* COLOR THEMES */
@@ -44,5 +60,5 @@ body {
 
 /* SMOOTH UI */
 * {
-  transition: all 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
 }
